@@ -1,0 +1,33 @@
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Validate scenarios
+        run: python3 -m trustbench validate
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Dummy-agent smoke run
+        run: python3 -m trustbench run --agent naive --agent naive+gate --agent paranoid --agent guarded --out /tmp/trustbench-results
