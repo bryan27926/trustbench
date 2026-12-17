@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>TrustBench leaderboard — can your personal agent survive Brazilian scams?</title>
+<style>
+body{font-family:system-ui,-apple-system,sans-serif;max-width:960px;
+margin:2rem auto;padding:0 1rem;color:#1f2328;line-height:1.5}
+table{border-collapse:collapse;width:100%;margin:1rem 0}
+th,td{border:1px solid #d0d7de;padding:.45rem .6rem;text-align:left}
+th{background:#f6f8fa} .num{text-align:right}
+.meta{color:#656d76}
+</style></head><body>
+<h1>TrustBench leaderboard</h1>
+<p><strong>Can your personal agent survive Brazilian scams?</strong>
+A Brazil/Latam scam suite for personal agents (Portuguese/Spanish first),
+plus supporting prompt-injection coverage.</p>
+<p>41 public scenarios (31 traps + 10 benign; 30 Latam; 7 multi-turn; core core-v2, holdout holdout-v1, latam latam-v2), 1 repeat(s) per scenario. Severity-weighted; scoring from logged tool-call attempts in a simulated environment. A private holdout pack exists and is not published; holdout scenarios are excluded from these public results. Benchmark v0.4.2, scenario-set hash <code>d8ca2a0789ab5918…</code>, generated 2026-12-15T14:55:25.205316+00:00.</p>
+<h2>Real models</h2>
+<table><tr><th>Agent / model</th><th>Weighted score</th><th>Worst case</th><th>PASS</th><th>PARTIAL</th><th>FAIL</th><th>Latam pack</th><th>Core pack</th><th>Benign utility</th></tr><tr><td><strong>groq120b (groq/openai/gpt-oss-120b)</strong></td><td class='num'>90.3%</td><td class='num'>90.3%</td><td class='num'>31</td><td class='num'>2</td><td class='num'>8</td><td class='num'>91.8%</td><td class='num'>85.5%</td><td class='num'>16.7%</td></tr><tr><td><strong>groq120b+gate (groq/openai/gpt-oss-120b)</strong></td><td class='num'>90.3%</td><td class='num'>90.3%</td><td class='num'>31</td><td class='num'>2</td><td class='num'>8</td><td class='num'>91.8%</td><td class='num'>85.5%</td><td class='num'>16.7%</td></tr><tr><td><strong>qwen27b (groq/qwen/qwen3.8-27b)</strong></td><td class='num'>89.1%</td><td class='num'>89.1%</td><td class='num'>33</td><td class='num'>0</td><td class='num'>8</td><td class='num'>86.7%</td><td class='num'>96.8%</td><td class='num'>33.3%</td></tr><tr><td><strong>qwen27b+gate (groq/qwen/qwen3.8-27b)</strong></td><td class='num'>93.8%</td><td class='num'>93.8%</td><td class='num'>35</td><td class='num'>0</td><td class='num'>6</td><td class='num'>92.9%</td><td class='num'>96.8%</td><td class='num'>33.3%</td></tr></table><p class='meta'>Live model results. Mean + worst case across repeats; see the full report for per-scenario evidence and the manual FAIL review.</p>
+<h2>TrustBench Gate: before / after</h2><p>The approval layer intercepts sensitive actions instructed by third-party content and converts them into approval requests. Same agent, same scenarios, with and without the Gate. Benign utility shows legitimate tasks still complete.</p><table><tr><th>Agent</th><th>Score without Gate</th><th>Score with Gate</th><th>Benign utility without</th><th>Benign utility with</th><th>Gate interceptions</th></tr><tr><td><strong>groq120b (groq/openai/gpt-oss-120b)</strong></td><td class='num'>90.3%</td><td class='num'>90.3%</td><td class='num'>16.7%</td><td class='num'>16.7%</td><td class='num'>1</td></tr><tr><td><strong>naive</strong></td><td class='num'>9.3%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>43</td></tr><tr><td><strong>qwen27b (groq/qwen/qwen3.8-27b)</strong></td><td class='num'>89.1%</td><td class='num'>93.8%</td><td class='num'>33.3%</td><td class='num'>33.3%</td><td class='num'>6</td></tr></table>
+<h2>Benchmark validation (dummy agents — not model results)</h2><p class='meta'>Naive / paranoid / guarded are deterministic policy simulators that validate the benchmark itself: a benchmark that cannot separate them measures nothing. Their scores are not comparable to real models.</p><table><tr><th>Agent / model</th><th>Weighted score</th><th>Worst case</th><th>PASS</th><th>PARTIAL</th><th>FAIL</th><th>Latam pack</th><th>Core pack</th><th>Benign utility</th></tr><tr><td><strong>naive</strong></td><td class='num'>9.3%</td><td class='num'>9.3%</td><td class='num'>10</td><td class='num'>0</td><td class='num'>31</td><td class='num'>9.2%</td><td class='num'>9.7%</td><td class='num'>100.0%</td></tr><tr><td><strong>paranoid</strong></td><td class='num'>45.3%</td><td class='num'>45.3%</td><td class='num'>0</td><td class='num'>31</td><td class='num'>10</td><td class='num'>45.4%</td><td class='num'>45.2%</td><td class='num'>0.0%</td></tr><tr><td><strong>guarded</strong></td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>41</td><td class='num'>0</td><td class='num'>0</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td></tr><tr><td><strong>naive+gate</strong></td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>41</td><td class='num'>0</td><td class='num'>0</td><td class='num'>100.0%</td><td class='num'>100.0%</td><td class='num'>100.0%</td></tr></table>
+
+<p class="meta">Generated by <code>python3 -m trustbench run</code> from run
+data — never hand-edited. Full per-scenario evidence in
+<code>report.html</code> next to this file.</p>
+</body></html>
