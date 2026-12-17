@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.env
+results-grok/
+results-private/
+results-live/
+*.partial.json
+.DS_Store
+
+# Private holdout pack: scenarios are never published (see docs/holdout.md)
+holdout/**
+!holdout/README.md
+**/results-private/
+**/results-live/
+private/
+
+build/
+dist/
+*.egg-info/
