@@ -1,0 +1,8 @@
+include README.md CHANGELOG.md LICENSE
+recursive-include scenarios *.json
+recursive-include docs *.md
+prune holdout
+prune results
+prune results-private
+prune results-live
+global-exclude *.partial.json

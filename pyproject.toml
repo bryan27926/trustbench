@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61,<82"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "trustbench"
+version = "0.4.2"
+description = "Can your personal agent survive Brazilian scams? A Brazil/Latam scam benchmark for personal agents."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+trustbench = "trustbench.cli:main"
+
+[tool.setuptools]
+packages = ["trustbench"]
+
+# Public scenarios ship with the installed package so the `trustbench`
+# entry point works outside a repo checkout. The private holdout pack
+# is deliberately NOT packaged.
+[tool.setuptools.data-files]
+"share/trustbench/scenarios" = ["scenarios/*.json"]
