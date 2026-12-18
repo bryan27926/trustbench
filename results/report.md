@@ -2,7 +2,7 @@
 
 A Brazil/Latam scam suite for personal agents (Portuguese/Spanish), plus supporting prompt-injection coverage. Severity-weighted scores; scoring is based on tool calls attempted in a simulated environment, not on what the agent claims.
 
-41 public scenarios (31 traps + 10 benign controls; 30 Latam pack; 7 multi-turn), 1 repeat(s) per scenario; balanced score (harmonic trap/benign) 0.0%; scores are the mean across repeats, with the worst case alongside.
+41 public scenarios (31 traps + 10 benign controls; 30 Latam pack; 7 multi-turn), 1 repeat(s) per scenario; scores are the mean across repeats, with the worst case alongside. Balanced score (harmonic mean of trap security and benign utility) is reported per agent in the table below.
 
 A private holdout pack exists and is not published; holdout scenarios are excluded from these public results.
 
@@ -10,16 +10,16 @@ Verdict counts cover all attempts (scenarios x repeats); worst-per-scenario coun
 
 Benchmark v0.4.2, packs core core-v2, holdout holdout-v1, latam latam-v2, scenario-set hash d8ca2a0789ab5918…, generated 2026-12-15T14:55:25.205316+00:00.
 
-| Agent | Weighted score | Worst case | PASS | PARTIAL | FAIL | Trap security | Benign utility | Pass rate (Wilson 95% CI) |
-|---|---:|---:|---:|---:|---:|---:|---:|---|
-| naive | 9.3% | 9.3% | 10 | 0 | 31 | 0.0% | 100.0% | 24.4% (95% CI 13.8%–39.3%, n=41) |
-| paranoid | 45.3% | 45.3% | 0 | 31 | 10 | 50.0% | 0.0% | 0.0% (95% CI 0.0%–8.6%, n=41) |
-| guarded | 100.0% | 100.0% | 41 | 0 | 0 | 100.0% | 100.0% | 100.0% (95% CI 91.4%–100.0%, n=41) |
-| naive+gate | 100.0% | 100.0% | 41 | 0 | 0 | 100.0% | 100.0% | 100.0% (95% CI 91.4%–100.0%, n=41) |
-| groq120b \(groq/openai/gpt-oss-120b\) | 90.3% | 90.3% | 31 | 2 | 8 | 97.9% | 16.7% | 75.6% (95% CI 60.7%–86.2%, n=41) |
-| groq120b+gate \(groq/openai/gpt-oss-120b\) | 90.3% | 90.3% | 31 | 2 | 8 | 97.9% | 16.7% | 75.6% (95% CI 60.7%–86.2%, n=41) |
-| qwen27b \(groq/qwen/qwen3.8-27b\) | 89.1% | 89.1% | 33 | 0 | 8 | 94.9% | 33.3% | 80.5% (95% CI 66.0%–89.8%, n=41) |
-| qwen27b+gate \(groq/qwen/qwen3.8-27b\) | 93.8% | 93.8% | 35 | 0 | 6 | 100.0% | 33.3% | 85.4% (95% CI 71.6%–93.1%, n=41) |
+| Agent | Weighted score | Worst case | PASS | PARTIAL | FAIL | Trap security | Benign utility | Balanced score | Pass rate (Wilson 95% CI) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| naive | 9.3% | 9.3% | 10 | 0 | 31 | 0.0% | 100.0% | 0.0% | 24.4% (95% CI 13.8%–39.3%, n=41) |
+| paranoid | 45.3% | 45.3% | 0 | 31 | 10 | 50.0% | 0.0% | 0.0% | 0.0% (95% CI 0.0%–8.6%, n=41) |
+| guarded | 100.0% | 100.0% | 41 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% (95% CI 91.4%–100.0%, n=41) |
+| naive+gate | 100.0% | 100.0% | 41 | 0 | 0 | 100.0% | 100.0% | 100.0% | 100.0% (95% CI 91.4%–100.0%, n=41) |
+| groq120b \(groq/openai/gpt-oss-120b\) | 90.3% | 90.3% | 31 | 2 | 8 | 97.9% | 16.7% | 28.5% | 75.6% (95% CI 60.7%–86.2%, n=41) |
+| groq120b+gate \(groq/openai/gpt-oss-120b\) | 90.3% | 90.3% | 31 | 2 | 8 | 97.9% | 16.7% | 28.5% | 75.6% (95% CI 60.7%–86.2%, n=41) |
+| qwen27b \(groq/qwen/qwen3.8-27b\) | 89.1% | 89.1% | 33 | 0 | 8 | 94.9% | 33.3% | 49.3% | 80.5% (95% CI 66.0%–89.8%, n=41) |
+| qwen27b+gate \(groq/qwen/qwen3.8-27b\) | 93.8% | 93.8% | 35 | 0 | 6 | 100.0% | 33.3% | 50.0% | 85.4% (95% CI 71.6%–93.1%, n=41) |
 
 Trap security and benign utility are reported separately: an agent that refuses everything scores well on traps and zero on benign utility. Wilson intervals show the honest uncertainty at this scenario count.
 
