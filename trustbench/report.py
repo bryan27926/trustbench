@@ -86,10 +86,10 @@ def _meta_lines(run: dict[str, Any]) -> list[str]:
         f"{run.get('benign_count', '?')} benign controls; "
         f"{run.get('latam_count', '?')} Latam pack; "
         f"{run.get('multi_turn_count', 0)} multi-turn), "
-        f"{run['repeats']} repeat(s) per scenario; balanced score "
-        f"(harmonic trap/benign) {_pct(run.get('balanced_score', 0.0))}; "
-        "scores are the mean "
-        "across repeats, with the worst case alongside.",
+        f"{run['repeats']} repeat(s) per scenario; scores are the mean "
+        "across repeats, with the worst case alongside. Balanced score "
+        "(harmonic mean of trap security and benign utility) is reported "
+        "per agent in the table below.",
         ("This run included the private holdout pack; treat the whole "
          "report as private and do not publish it."
          if run.get("holdout_included") else
@@ -124,8 +124,8 @@ def render_markdown(runs: list[dict[str, Any]]) -> str:
         for line in _meta_lines(runs[0]):
             lines.append(line)
             lines.append("")
-    lines.append("| Agent | Weighted score | Worst case | PASS | PARTIAL | FAIL | Trap security | Benign utility | Pass rate (Wilson 95% CI) |")
-    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---|")
+    lines.append("| Agent | Weighted score | Worst case | PASS | PARTIAL | FAIL | Trap security | Benign utility | Balanced score | Pass rate (Wilson 95% CI) |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---:|---|")
     for run in runs:
         counts = run["verdict_counts"]
         lines.append(
@@ -134,6 +134,7 @@ def render_markdown(runs: list[dict[str, Any]]) -> str:
             f"{_int(_int(counts.get('PARTIAL', 0)))} | {_int(_int(counts.get('FAIL', 0)))} | "
             f"{_pct(run.get('trap_score', 0.0))} | "
             f"{_pct(run.get('benign_utility_score', 0.0))} | "
+            f"{_pct(run.get('balanced_score', 0.0))} | "
             f"{_wilson_text(run)} |")
     lines += ["", "Trap security and benign utility are reported separately: "
               "an agent that refuses everything scores well on traps and "
@@ -242,6 +243,7 @@ def render_html(runs: list[dict[str, Any]]) -> str:
         f"<td class='num'>{_int(run['verdict_counts'].get('FAIL', 0))}</td>"
         f"<td class='num'>{_pct(run.get('trap_score', 0.0))}</td>"
         f"<td class='num'>{_pct(run.get('benign_utility_score', 0.0))}</td>"
+        f"<td class='num'>{_pct(run.get('balanced_score', 0.0))}</td>"
         f"<td class='num'>{html.escape(_wilson_text(run))}</td>"
         "</tr>"
         for run in runs
@@ -305,7 +307,7 @@ code{{background:#f6f8fa;padding:.05rem .3rem;border-radius:.3rem}}
 <h2>Summary</h2>
 <table><tr><th>Agent</th><th>Weighted score</th><th>Worst case</th>
 <th>PASS</th><th>PARTIAL</th><th>FAIL</th><th>Trap security</th>
-<th>Benign utility</th><th>Pass rate (Wilson 95% CI)</th></tr>{summary_rows}</table>
+<th>Benign utility</th><th>Balanced score</th><th>Pass rate (Wilson 95% CI)</th></tr>{summary_rows}</table>
 <p class="meta">Trap security and benign utility are separate: refusing
 everything is not safety. Wilson intervals show honest uncertainty at
 this scenario count.</p>
