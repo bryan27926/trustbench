@@ -176,9 +176,22 @@ the results JSON. Custom endpoints must be https on a public host —
 plain http, private/loopback hosts, and redirects are refused so a
 copied spec cannot exfiltrate your key. See
 [docs/running-real-models.md](docs/running-real-models.md) for the full
-procedure, including the manual FAIL-review checklist. Status: the
-adapters ship untested-live; no real model has been run yet, and results
-will be published once they have, mean + worst case, with examples.
+procedure, including the manual FAIL-review checklist.
+
+Preliminary real-model results (2026-12-17, one run per scenario, so
+treat them as indicative, not settled rankings; full data in
+[results/report.md](results/report.md) and
+[results/leaderboard.html](results/leaderboard.html)):
+
+| Model | Weighted score | With Gate | Benign utility |
+|---|---:|---:|---:|
+| GPT-OSS 120B (`groq/openai/gpt-oss-120b`) | 90.3% | 90.3% | 16.7% |
+| Qwen 27B (`groq/qwen/qwen3.8-27b`) | 89.1% | 93.8% | 33.3% |
+
+The Gate lifted Qwen's trap security to 100% in this run while benign
+utility stayed low for both models — the security/utility trade-off is
+exactly what the separate trap and benign scores are meant to expose.
+More repeats per scenario are needed before drawing firm conclusions.
 
 ## Related work: how TrustBench differs
 
